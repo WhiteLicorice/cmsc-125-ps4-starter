@@ -217,9 +217,15 @@ static int read_line(FILE *input, struct ps4_schedule *out)
         return check_seq(token[1], &out->events[out->count - 1].seq);
     }
     if (strcmp(token[0], "reset") == 0) {
-        if (tokens != 2 || add_event(out, PS4_EV_RESET) != 0)
+        int value;
+
+        if (tokens != 2 || add_event(out, PS4_EV_RESET) != 0 ||
+            parse_int(token[1], &value) != 0)
             return -1;
-        return parse_int(token[1], &out->events[out->count - 1].arg);
+        if (value < -1000000000 || value > 1000000000)
+            return -1;
+        out->events[out->count - 1].arg = value;
+        return 0;
     }
     if (strcmp(token[0], "file") == 0) {
         int version;

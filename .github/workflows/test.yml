@@ -3,8 +3,8 @@ on: [push]
 
 # This workflow is red before the work is done, and that is the correct
 # starting state. The starter ships five unimplemented modules, so it reports
-# `15/69 cases passed`, 0 of 5 invariant checks, and exits 1. The 15 passing
-# cases are 12 parse refusals and 3 partway failures, which the failure stubs
+# `16/71 cases passed`, 0 of 5 invariant checks, and exits 1. The 16 passing
+# cases are 13 parse refusals and 3 partway failures, which the failure stubs
 # answer correctly.
 #
 # The workflow must be green on the commit you submit. That commit holds

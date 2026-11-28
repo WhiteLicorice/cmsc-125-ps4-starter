@@ -83,17 +83,17 @@ Collaboration.
 
 ## The First Run
 
-A fresh clone builds without warnings. It reports `15/69 cases passed` and
-exits 1. The same run reports 0 of the 5 invariant checks passed. The 15
-passing cases are 12 parse refusals and 3 partway failures. The parse refusals
+A fresh clone builds without warnings. It reports `16/71 cases passed` and
+exits 1. The same run reports 0 of the 5 invariant checks passed. The 16
+passing cases are 13 parse refusals and 3 partway failures. The parse refusals
 need no module. The partway failures pass because the unfinished `ps4_run`
 returns failure without printing. The stubs return an invalid version or leave
 the state unchanged.
 
-The other 54 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
+The other 55 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
 `src/nfs.c`, and `src/afs.c`. The workflow in the Actions tab is red for the
 same reason. That state is correct for a starter. Your fork passes after you
-implement the five files. A complete submission reports `69/69 cases passed`
+implement the five files. A complete submission reports `71/71 cases passed`
 and `5/5 invariant checks passed`, then exits 0.
 
 Enable workflows in the Actions tab after you fork the repository. GitHub
@@ -163,7 +163,7 @@ python3 --version
 
 ## The Corpus
 
-The 69 cases under `cases/` are the cases the instructor grades with. Each
+The 71 cases under `cases/` are the cases the instructor grades with. Each
 `.case` file holds one schedule. A valid case has an `.out` file with the exact
 expected output. A refused case also has `.err` and `.status` files.
 
