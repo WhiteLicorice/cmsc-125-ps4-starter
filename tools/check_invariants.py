@@ -34,9 +34,12 @@ def final_of(stdout: str):
     """Return (applies, total, copies) from the final line, or None."""
     for line in stdout.splitlines():
         if line.startswith("final applies="):
-            fields = dict(part.split("=", 1) for part in line.split()[1:])
-            return (int(fields["applies"]), int(fields["total"]),
-                    int(fields["copies"]))
+            try:
+                fields = dict(part.split("=", 1) for part in line.split()[1:])
+                return (int(fields["applies"]), int(fields["total"]),
+                        int(fields["copies"]))
+            except (KeyError, ValueError):
+                return None
     return None
 
 
@@ -49,16 +52,24 @@ def learned_of(stdout: str, seq: int):
     return None
 
 
+def versions_on(stdout: str, keyword: str):
+    """Return every version on a line, or a marker for a malformed line."""
+    versions = []
+    for line in stdout.splitlines():
+        if line.startswith(keyword):
+            parts = line.split("version=", 1)
+            versions.append(parts[1] if len(parts) == 2 else "<missing>")
+    return versions
+
+
 def open_versions(stdout: str):
     """Return every version printed by an open line."""
-    return [line.split("version=", 1)[1] for line in stdout.splitlines()
-            if line.startswith("open ")]
+    return versions_on(stdout, "open ")
 
 
 def read_versions(stdout: str):
     """Return every version printed by a read line."""
-    return [line.split("version=", 1)[1] for line in stdout.splitlines()
-            if line.startswith("read ")]
+    return versions_on(stdout, "read ")
 
 
 def check_lost_request(root: Path):

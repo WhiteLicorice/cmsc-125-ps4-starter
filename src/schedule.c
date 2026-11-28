@@ -129,14 +129,21 @@ static int read_line(FILE *input, struct ps4_schedule *out)
     if (fgets(line, sizeof line, input) == NULL)
         return 1;
     comment = strchr(line, '#');
-    if (comment != NULL) {
-        if (strchr(comment, '\n') == NULL) {
-            int ch;
-            while ((ch = fgetc(input)) != EOF && ch != '\n')
-                ;
+    if (strchr(line, '\n') == NULL) {
+        int ch = fgetc(input);
+
+        if (ch != '\n' && ch != EOF) {
+            if (comment == NULL) {
+                while ((ch = fgetc(input)) != EOF && ch != '\n')
+                    ;
+                return -1;
+            }
+            while (ch != '\n' && ch != EOF)
+                ch = fgetc(input);
         }
-        *comment = '\0';
     }
+    if (comment != NULL)
+        *comment = '\0';
     tokens = split(line, token, MAX_TOKENS);
     if (tokens < 0)
         return -1;
