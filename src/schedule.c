@@ -308,6 +308,10 @@ int ps4_parse(const char *path, struct ps4_schedule *out)
     }
     while ((status = read_line(input, out)) == 0)
         ;
+    if (ferror(input)) {
+        fclose(input);
+        return 1;
+    }
     fclose(input);
     if (status != 1)
         return 1;
