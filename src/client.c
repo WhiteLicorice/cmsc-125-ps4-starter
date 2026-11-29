@@ -20,13 +20,13 @@ int ps4_run(const struct ps4_schedule *schedule)
             /* TODO: Check for an outstanding request, raise the copy count, and print the retry line. */
             break;
         case PS4_EV_DELIVER:
-            /* TODO: Check for a pending reply, record the pending reply, and print the deliver line. */
+            /* TODO: Check for a pending reply, record it, print the deliver line, and clear the outstanding flag and the pending reply. */
             break;
         case PS4_EV_DROP_REPLY:
             /* TODO: Clear the pending reply and print the drop-reply line. */
             break;
         case PS4_EV_GIVE_UP:
-            /* TODO: Clear the outstanding flag and print the give-up line. */
+            /* TODO: Clear the outstanding flag, discard any pending reply, and print the give-up line. */
             break;
         case PS4_EV_RESET:
             /* TODO: Reset the server and the client. */

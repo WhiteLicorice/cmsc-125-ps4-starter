@@ -16,10 +16,9 @@ int nfs_read(struct ps4_file *file, int client)
     (void)file;
     (void)client;
     /* See "The Remote File: NFSv2". */
-    /* TODO: Serve the client's pending version when it has one. */
-    /* TODO: Fetch the block when the cache is invalid. */
-    /* TODO: Fetch the block when the attributes have expired. */
-    /* TODO: Serve the cached version inside the window. */
+    /* TODO: Serve the cached version while it is valid and less than 3 seconds old. */
+    /* TODO: Otherwise revalidate. Use the client's pending version when it has one, and the server's version when it has none. */
+    /* TODO: Record the fetch time and mark the attributes valid. */
     return 0;
 }
 
@@ -39,6 +38,7 @@ int nfs_close(struct ps4_file *file, int client)
     (void)client;
     /* See "The Remote File: NFSv2". */
     /* TODO: Store only this client's pending write on the server. */
+    /* TODO: Clear this client's pending write once it is durable. */
     /* TODO: Leave another client's pending write in its cache record. */
     /* TODO: Refresh the client's cached version and attributes. */
     return 0;

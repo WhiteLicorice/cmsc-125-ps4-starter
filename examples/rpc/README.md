@@ -1,5 +1,5 @@
 <!--no-pdf-->
-# RPC Example
+# Remote Procedure Call (RPC) Example
 
 This program runs three fixed failure schedules under the three delivery policies. Every result is deterministic.
 

@@ -51,7 +51,7 @@ cases/                the complete public corpus
 student-cases/        the one boundary or failure case of your own
 tools/check_cases.py  the runner that grades the corpus
 tools/check_invariants.py  the five property checks
-examples/rpc/         one worked example of the RPC model
+examples/rpc/         one worked example of the remote procedure call (RPC) model
 ANALYSIS.md           the joint analysis that you create
 Makefile run check.sh  the run contract
 ```
@@ -83,17 +83,17 @@ Collaboration.
 
 ## The First Run
 
-A fresh clone builds without warnings. It reports `16/71 cases passed` and
+A fresh clone builds without warnings. It reports `16/72 cases passed` and
 exits 1. The same run reports 0 of the 5 invariant checks passed. The 16
 passing cases are 13 parse refusals and 3 partway failures. The parse refusals
 need no module. The partway failures pass because the unfinished `ps4_run`
 returns failure without printing. The stubs return an invalid version or leave
 the state unchanged.
 
-The other 55 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
+The other 56 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
 `src/nfs.c`, and `src/afs.c`. The workflow in the Actions tab is red for the
 same reason. That state is correct for a starter. Your fork passes after you
-implement the five files. A complete submission reports `71/71 cases passed`
+implement the five files. A complete submission reports `72/72 cases passed`
 and `5/5 invariant checks passed`, then exits 0.
 
 Enable workflows in the Actions tab after you fork the repository. GitHub
@@ -122,11 +122,15 @@ The Xcode command line tools carry the compiler, `make`, and Python 3.
 xcode-select --install
 ```
 
-Check the Python 3 version. macOS ships Python 3 with the command line tools.
+Check the Python 3 version. The checks need Python 3.9 or newer. macOS ships
+Python 3 with the command line tools.
 
 ```bash
 python3 --version
 ```
+
+If the command prints a version below 3.9, install a newer Python with Homebrew.
+The manual's Setup section gives the Homebrew commands.
 
 ### Windows Through WSL2 Ubuntu
 
@@ -169,7 +173,7 @@ python3 --version
 
 ## The Corpus
 
-The 71 cases under `cases/` are the cases the instructor grades with. Each
+The 72 cases under `cases/` are the cases the instructor grades with. Each
 `.case` file holds one schedule. A valid case has an `.out` file with the exact
 expected output. A refused case also has `.err` and `.status` files.
 
