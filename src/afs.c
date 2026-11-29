@@ -8,7 +8,7 @@ int afs_open(struct ps4_file *file, int client)
     /* TODO: On the first access, use a pending write or fetch the server's version. */
     /* TODO: Refetch the whole file when the callback is broken. */
     /* TODO: Keep a pending write across that refetch. */
-    /* TODO: Return the cached file while the callback holds. */
+    /* TODO: Return the cached version while the callback holds. */
     return 0;
 }
 
@@ -20,7 +20,7 @@ int afs_read(struct ps4_file *file, int client)
     /* TODO: On the first access, use a pending write or fetch the server's version. */
     /* TODO: Refetch the whole file when the callback is broken. */
     /* TODO: Keep a pending write across that refetch. */
-    /* TODO: Serve the cached file while the callback holds. */
+    /* TODO: Serve the cached version while the callback holds. */
     return 0;
 }
 

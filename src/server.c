@@ -23,8 +23,8 @@ enum ps4_decision server_deliver(struct ps4_server *server,
     /* See "The Server and the Duplicate Record". */
     /* TODO: Test the duplicate record for this sequence number. */
     /* TODO: Ask the policy what a repeat does. */
-    /* TODO: Return without a reply when the policy suppresses the repeat. */
-    /* TODO: Return the retained reply when the policy stores it. */
+    /* TODO: Write no reply when the policy suppresses the repeat. */
+    /* TODO: Write the retained reply when the policy stores it. */
     /* TODO: Apply the operation on a first copy or an applied repeat. */
     /* TODO: Record the sequence number and the reply total. */
     /* TODO: Count the application. */
