@@ -6,7 +6,7 @@ enum ps4_repeat policy_repeat(enum ps4_policy policy)
     /* See "The Delivery Policies". */
     /* TODO: Return suppression for at-most-once. */
     /* TODO: Return application for at-least-once. */
-    /* TODO: Return the retained reply for exactly-once. */
+    /* TODO: Return PS4_REPEAT_STORED for exactly-once. */
     return PS4_REPEAT_SUPPRESS;
 }
 

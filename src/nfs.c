@@ -16,6 +16,7 @@ int nfs_read(struct ps4_file *file, int client)
     (void)file;
     (void)client;
     /* See "The Remote File: NFSv2". */
+    /* TODO: Serve the client's pending version when it has one. */
     /* TODO: Fetch the block when the cache is invalid. */
     /* TODO: Fetch the block when the attributes have expired. */
     /* TODO: Serve the cached version inside the window. */
