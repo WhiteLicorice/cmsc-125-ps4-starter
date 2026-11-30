@@ -84,11 +84,12 @@ Collaboration.
 ## The First Run
 
 A fresh clone builds without warnings. It reports `16/74 cases passed` and
-exits 1. The same run reports 0 of the 5 invariant checks passed. The 16
-passing cases are 13 parse refusals and 3 partway failures. The parse refusals
-need no module. The partway failures pass because the unfinished `ps4_run`
-returns failure without printing. The stubs return an invalid version or leave
-the state unchanged.
+exits 1. The same run reports 0 of the 5 invariant checks passed.
+
+The 16 passing cases are 13 parse refusals and 3 partway failures. The parse
+refusals need no module. The partway failures pass because the unfinished
+`ps4_run` returns failure without printing. The stubs return an invalid version
+or leave the state unchanged.
 
 The other 58 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
 `src/nfs.c`, and `src/afs.c`. The workflow in the Actions tab is red for the
