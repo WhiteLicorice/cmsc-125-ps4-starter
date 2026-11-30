@@ -34,14 +34,15 @@ def run_cases(root: Path, case_dir: Path) -> tuple[int, int, list[str]]:
         error_path = expected_path.with_suffix(".err")
         try:
             expected_status = int(status_path.read_text().strip()) if status_path.exists() else 0
-        except ValueError:
+        except (OSError, ValueError):
             failures.append(f"{case.name}: expected status is invalid")
             continue
         if expected_status < 0 or expected_status > 255:
             failures.append(f"{case.name}: expected status is outside 0..255")
             continue
-        expected_error = error_path.read_bytes() if error_path.exists() else b""
         try:
+            expected_error = error_path.read_bytes() if error_path.exists() else b""
+            expected_output = expected_path.read_bytes()
             result = subprocess.run([str(root / "run"), str(case)],
                                     stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, check=False,
@@ -51,7 +52,10 @@ def run_cases(root: Path, case_dir: Path) -> tuple[int, int, list[str]]:
                 f"{case.name}: process timed out after "
                 f"{CASE_TIMEOUT_SECONDS} seconds")
             continue
-        problems = compare(result.stdout, expected_path.read_bytes(),
+        except OSError as error:  # one broken case must not hide the rest
+            failures.append(f"{case.name}: could not run: {error}")
+            continue
+        problems = compare(result.stdout, expected_output,
                            result.returncode, result.stderr, expected_status,
                            expected_error)
         if problems:
