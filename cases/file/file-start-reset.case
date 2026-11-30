@@ -1,0 +1,14 @@
+model nfs
+file start 1
+time 10
+mkdir c1 docs
+open c1
+write c1 2
+file start 5
+read c1
+mkdir c1 docs
+open c2
+write c2 6
+close c2
+time 3
+read c1

@@ -1,0 +1,2 @@
+send seq=1 op=add arg=10
+give-up seq=1

@@ -1,0 +1,4 @@
+total 100
+policy exactly-once
+send 1 add 10
+drop-reply 1

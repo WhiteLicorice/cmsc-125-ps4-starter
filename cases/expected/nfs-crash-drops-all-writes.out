@@ -1,0 +1,7 @@
+file server=1
+write c1 version=2
+write c2 version=3
+crash disk=1
+read c1 version=1
+read c2 version=1
+final server=1

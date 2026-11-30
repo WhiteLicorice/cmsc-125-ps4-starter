@@ -1,0 +1,12 @@
+file server=1
+mkdir c1 name=docs result=created
+open c1 version=1
+write c1 version=2
+file server=5
+read c1 version=5
+mkdir c1 name=docs result=created
+open c2 version=5
+write c2 version=6
+close c2 version=6
+read c1 version=6
+final server=6

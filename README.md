@@ -32,7 +32,7 @@ You may change only these files and folders:
 
 Everything else is fixed. The starter gives you `include/ps4.h`, `src/main.c`,
 `src/schedule.c`, and `src/print.c` complete. `cases/`, the tools, and the
-workflow are the grading corpus and its runner. The manual states every rule
+workflow are the public cases and the tools that grade them. The manual states every rule
 these files follow.
 
 ## Layout
@@ -47,9 +47,9 @@ src/client.c          yours: the run loop, the client copies, the retries
 src/policy.c          yours: the three repeat rules and the operations
 src/nfs.c             yours: the stateless file model
 src/afs.c             yours: the whole-file cache model
-cases/                the complete public corpus
+cases/                every public case
 student-cases/        the one boundary or failure case of your own
-tools/check_cases.py  the runner that grades the corpus
+tools/check_cases.py  the runner that grades the public cases
 tools/check_invariants.py  the five property checks
 examples/rpc/         one worked example of the remote procedure call (RPC) model
 ANALYSIS.md           the joint analysis that you create
@@ -83,18 +83,18 @@ Collaboration.
 
 ## The First Run
 
-A fresh clone builds without warnings. It reports `16/74 cases passed` and
+A fresh clone builds without warnings. It reports `16/93 cases passed` and
 exits 1. The same run reports 0 of the 5 invariant checks passed.
 
-The 16 passing cases are 13 parse refusals and 3 partway failures. The parse
-refusals need no module. The partway failures pass because the unfinished
-`ps4_run` returns failure without printing. The stubs return an invalid version
-or leave the state unchanged.
+The 16 passing cases are 13 parse refusals and 3 cases that fail at run time
+before they print a line. The parse refusals need no module. The other 3 pass
+because the unfinished `ps4_run` returns failure without printing. The stubs
+return an invalid version or leave the state unchanged.
 
-The other 58 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
+The other 77 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
 `src/nfs.c`, and `src/afs.c`. The workflow in the Actions tab is red for the
 same reason. That state is correct for a starter. Your fork passes after you
-implement the five files. A complete submission reports `74/74 cases passed`
+implement the five files. A complete submission reports `93/93 cases passed`
 and `5/5 invariant checks passed`, then exits 0.
 
 Enable workflows in the Actions tab after you fork the repository. GitHub
@@ -174,11 +174,12 @@ git --version
 python3 --version
 ```
 
-## The Corpus
+## The Public Cases
 
-The 74 cases under `cases/` are the cases the instructor grades with. Each
+The 93 cases under `cases/` are the cases the instructor grades with. Each
 `.case` file holds one schedule. A valid case has an `.out` file with the exact
-expected output. A refused case also has `.err` and `.status` files.
+expected output. A refused case or a case that fails partway also has `.err`
+and `.status` files.
 
 The runner compares standard output, standard error, and the exit status of
 every case byte for byte. It stops a case after 15 seconds. A valid case

@@ -1,0 +1,5 @@
+model nfs
+file start 1
+mkdir c1 docs
+crash
+mkdir c1 docs

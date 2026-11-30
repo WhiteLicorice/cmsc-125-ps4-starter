@@ -1,0 +1,5 @@
+file server=1
+mkdir c1 name=docs result=created
+crash disk=1
+mkdir c1 name=docs result=exists
+final server=1
