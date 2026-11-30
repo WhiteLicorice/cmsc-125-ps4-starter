@@ -22,5 +22,9 @@ int main(int argc, char **argv)
         fputs("ps4: case failed\n", stderr);
         return 1;
     }
+    if (fflush(stdout) != 0 || ferror(stdout)) {
+        fputs("ps4: cannot write the report\n", stderr);
+        return 1;
+    }
     return 0;
 }

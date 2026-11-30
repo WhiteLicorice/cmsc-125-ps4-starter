@@ -23,8 +23,9 @@ def run_case(root: Path, text: str):
     try:
         with os.fdopen(handle, "w", encoding="utf-8") as stream:
             stream.write(text)
-        return subprocess.run([str(root / "run"), path],
-                              capture_output=True, text=True, check=False,
+        # A byte that is not UTF-8 is replaced, so the check can still fail.
+        return subprocess.run([str(root / "run"), path], capture_output=True,
+                              encoding="utf-8", errors="replace", check=False,
                               timeout=INVARIANT_TIMEOUT_SECONDS)
     finally:
         os.unlink(path)

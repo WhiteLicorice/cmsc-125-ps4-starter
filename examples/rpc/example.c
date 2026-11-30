@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-/* The three delivery policies modelled by this program. */
+/* The three delivery policies modeled by this program. */
 enum policy {
     AT_MOST_ONCE,
     AT_LEAST_ONCE,

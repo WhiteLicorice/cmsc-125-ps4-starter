@@ -40,6 +40,8 @@ int afs_close(struct ps4_file *file, int client)
     (void)client;
     /* See "The Remote File: AFS". */
     /* TODO: Store this client's dirty file on the server at the close. */
+    /* TODO: Clear this client's pending write once it is stored. */
+    /* TODO: Set the closing client's cached version to the stored version. */
     /* TODO: Leave the server untouched when the client has no dirty copy. */
     /* TODO: Break every other client's callback after a store. */
     return 0;
