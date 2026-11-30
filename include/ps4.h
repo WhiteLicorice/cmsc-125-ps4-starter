@@ -156,6 +156,9 @@ enum ps4_decision server_deliver(struct ps4_server *server,
 enum ps4_repeat policy_repeat(enum ps4_policy policy);
 long op_apply(enum ps4_op op, long total, int arg);
 
+/* The open and read calls return the version that the client gets. The close
+ * calls return the server's version after the close. The mkdir calls return 0
+ * when they create the directory, and nonzero when the directory exists. */
 int nfs_open(struct ps4_file *file, int client);
 int nfs_read(struct ps4_file *file, int client);
 void nfs_write(struct ps4_file *file, int client, int version);

@@ -3,30 +3,49 @@
 int ps4_run(const struct ps4_schedule *schedule)
 {
     /* See "The Client and Its Copies" and "The Schedule File". */
-    /* TODO: Set the server total and the policy before the loop. */
+    /* TODO: Reset the server to the starting total before the loop. */
     /* TODO: Clear the client state before the loop. */
     for (int i = 0; i < schedule->count; i++) {
         switch (schedule->events[i].kind) {
         case PS4_EV_SEND:
-            /* TODO: Create the request with copy 1 and print the send line. */
+            /* TODO: Fail the case if the sequence number already has a request. */
+            /* TODO: Create the request with copy 1 and mark it outstanding. */
+            /* TODO: Print the send line. */
             break;
         case PS4_EV_ARRIVE:
-            /* TODO: Check for an outstanding request, print the arrival, ask the server, and print the decision. */
+            /* TODO: Fail the case if the request isn't outstanding. */
+            /* TODO: Print the arrival line. */
+            /* TODO: Ask the server for its decision. */
+            /* TODO: Keep an applied or stored reply as the pending reply. */
+            /* TODO: Print the decision line. */
             break;
         case PS4_EV_LOST:
-            /* TODO: Print the lost line and leave the request outstanding. */
+            /* TODO: Fail the case if the request isn't outstanding. */
+            /* TODO: Print the lost line. */
+            /* TODO: Leave the request outstanding. */
             break;
         case PS4_EV_RETRY:
-            /* TODO: Check for an outstanding request, raise the copy count, and print the retry line. */
+            /* TODO: Fail the case if the request isn't outstanding. */
+            /* TODO: Raise the copy count. */
+            /* TODO: Print the retry line. */
             break;
         case PS4_EV_DELIVER:
-            /* TODO: Check for a pending reply, record it, print the deliver line, and clear the outstanding flag and the pending reply. */
+            /* TODO: Fail the case if no reply is pending. */
+            /* TODO: Record the reply as what the client learned. */
+            /* TODO: Print the deliver line. */
+            /* TODO: Clear the outstanding flag. */
+            /* TODO: Clear the pending reply. */
             break;
         case PS4_EV_DROP_REPLY:
-            /* TODO: Clear the pending reply and print the drop-reply line. */
+            /* TODO: Fail the case if no reply is pending. */
+            /* TODO: Clear the pending reply. */
+            /* TODO: Print the drop-reply line. */
             break;
         case PS4_EV_GIVE_UP:
-            /* TODO: Clear the outstanding flag, discard any pending reply, and print the give-up line. */
+            /* TODO: Fail the case if the request isn't outstanding. */
+            /* TODO: Clear the outstanding flag. */
+            /* TODO: Discard any pending reply. */
+            /* TODO: Print the give-up line. */
             break;
         case PS4_EV_RESET:
             /* TODO: Reset the server and the client. */
@@ -57,6 +76,7 @@ int ps4_run(const struct ps4_schedule *schedule)
             break;
         }
     }
-    /* TODO: Print one summary line per request, then one final line. A file case prints only its final line. */
+    /* TODO: Print one summary line per request, in send order. */
+    /* TODO: Print one final line. A file case prints only its final line. */
     return 1;
 }

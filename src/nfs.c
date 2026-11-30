@@ -18,7 +18,8 @@ int nfs_read(struct ps4_file *file, int client)
     /* See "The Remote File: NFSv2". */
     /* TODO: Serve the cached version while it is valid and less than 3 seconds old. */
     /* TODO: Otherwise revalidate. Use the client's pending version when it has one, and the server's version when it has none. */
-    /* TODO: Record the fetch time and mark the attributes valid. */
+    /* TODO: Record the fetch time. */
+    /* TODO: Mark the attributes valid. */
     return 0;
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the properties the public case corpus states one case at a time.
+"""Check the properties that the public cases state one case at a time.
 
 `check.sh` runs these checks after the cases. Each one builds a small
 schedule, runs the program, and compares the result with the rule the manual
