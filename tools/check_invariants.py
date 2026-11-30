@@ -73,7 +73,6 @@ def read_versions(stdout: str):
 
 
 def check_lost_request(root: Path):
-    totals = []
     for policy in POLICIES:
         result = run_case(root, f"""\
 total 50
@@ -91,9 +90,6 @@ deliver 1
             return f"{policy}: the run printed no final line"
         if final[0] != 1 or final[1] != 60:
             return f"{policy}: expected one application at total 60, got {final}"
-        totals.append(final[1])
-    if len(set(totals)) != 1:
-        return f"the three policies ended at different totals: {totals}"
     return ""
 
 
