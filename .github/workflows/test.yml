@@ -3,7 +3,7 @@ on: [push]
 
 # This workflow is red before the work is done, and that is the correct
 # starting state. The starter ships five unimplemented modules, so it reports
-# `16/93 cases passed`, 0 of 5 invariant checks, and exits 1. The 16 passing
+# `16/102 cases passed`, 0 of 5 invariant checks, and exits 1. The 16 passing
 # cases are 13 parse refusals and 3 cases that fail at run time before they
 # print a line. The failure stubs answer all 16 correctly.
 #
@@ -39,7 +39,8 @@ jobs:
 
       - run: chmod +x run check.sh
 
-      # check.sh is the complete public automated check. It builds the project
-      # and runs the public cases. The runner compares standard output,
-      # standard error, and the exit status of every case.
+      # check.sh is the complete public automated check. It builds the project,
+      # runs the public cases, and runs the invariant checks. The runner
+      # compares standard output, standard error, and the exit status of every
+      # case.
       - run: ./check.sh

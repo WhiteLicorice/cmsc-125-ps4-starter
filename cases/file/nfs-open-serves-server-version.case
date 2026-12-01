@@ -1,0 +1,4 @@
+model nfs
+file start 1
+write c1 2
+open c1

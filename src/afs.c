@@ -61,6 +61,6 @@ void afs_crash(struct ps4_file *file)
 {
     (void)file;
     /* See "The Remote File: AFS". */
-    /* TODO: Break every cached copy when the callbacks are lost. */
+    /* TODO: Mark every cached copy invalid when the callbacks are lost. */
     /* TODO: Clear each pending write on that crash. */
 }

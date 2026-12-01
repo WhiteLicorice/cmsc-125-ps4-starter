@@ -1,0 +1,6 @@
+model nfs
+file start 1
+read c1
+write c2 2
+close c2
+read c1

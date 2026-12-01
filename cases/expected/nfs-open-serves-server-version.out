@@ -1,0 +1,4 @@
+file server=1
+write c1 version=2
+open c1 version=1
+final server=1

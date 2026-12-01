@@ -83,7 +83,7 @@ Collaboration.
 
 ## The First Run
 
-A fresh clone builds without warnings. It reports `16/93 cases passed` and
+A fresh clone builds without warnings. It reports `16/102 cases passed` and
 exits 1. The same run reports 0 of the 5 invariant checks passed.
 
 The 16 passing cases are 13 parse refusals and 3 cases that fail at run time
@@ -91,10 +91,10 @@ before they print a line. The parse refusals need no module. The other 3 pass
 because the unfinished `ps4_run` returns failure without printing. The stubs
 return an invalid version or leave the state unchanged.
 
-The other 77 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
+The other 86 cases need `src/server.c`, `src/client.c`, `src/policy.c`,
 `src/nfs.c`, and `src/afs.c`. The workflow in the Actions tab is red for the
 same reason. That state is correct for a starter. Your fork passes after you
-implement the five files. A complete submission reports `93/93 cases passed`
+implement the five files. A complete submission reports `102/102 cases passed`
 and `5/5 invariant checks passed`, then exits 0.
 
 Enable workflows in the Actions tab after you fork the repository. GitHub
@@ -135,8 +135,14 @@ gives the Homebrew commands.
 
 ### Windows Through WSL2 Ubuntu
 
-Use Windows 10 version 2004 or later, or Windows 11. Open PowerShell as an
-administrator, then install the Ubuntu 24.04 release.
+Use Windows 10 version 2004 or later, or Windows 11.
+
+Confirm that **Virtual Machine Platform** and **Windows Subsystem for Linux**
+are both enabled under **Windows Features**. The search box gets you there
+fastest. Both features need virtualization enabled in your PC's firmware. When
+that setting is off, the install line fails with an error about virtualization.
+
+Open PowerShell as an administrator, then install the Ubuntu 24.04 release.
 
 ```powershell
 wsl --install -d Ubuntu-24.04
@@ -176,7 +182,7 @@ python3 --version
 
 ## The Public Cases
 
-The 93 cases under `cases/` are the cases the instructor grades with. Each
+The 102 cases under `cases/` are the cases the instructor grades with. Each
 `.case` file holds one schedule. A valid case has an `.out` file with the exact
 expected output. A refused case or a case that fails partway also has `.err`
 and `.status` files.
