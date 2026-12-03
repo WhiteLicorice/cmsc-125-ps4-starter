@@ -75,11 +75,15 @@ Collaboration.
 
 ## Exit Codes
 
+`./run` runs one case and uses these exit codes:
+
 | Code | Meaning |
 |---|---|
-| 0 | The case ran and every check in it passed. |
-| 1 | A case check failed, or the program refused the case content. |
+| 0 | The case ran and printed its result lines. |
+| 1 | The program refused the case content. |
 | 2 | The program refused the command line or the case file path. |
+
+`./check.sh` exits 0 when every case and every invariant check passes. It exits 1 when any of them fails.
 
 ## The First Run
 
@@ -141,6 +145,8 @@ PowerShell.
 ```powershell
 wsl -d Ubuntu-24.04
 ```
+
+A shell that you start this way opens in the Windows folder. Run `cd ~` first.
 
 Install the tools inside the Ubuntu terminal.
 

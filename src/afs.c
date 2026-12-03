@@ -40,6 +40,7 @@ int afs_close(struct ps4_file *file, int client)
     /* TODO: Store this client's dirty file on the server at the close. */
     /* TODO: Leave the server untouched when the client has no dirty copy. */
     /* TODO: Break every other client's callback after a store. */
+    /* Return file->disk, the server's current version. */
     return 0;
 }
 

@@ -40,6 +40,7 @@ int nfs_close(struct ps4_file *file, int client)
     /* TODO: Store only this client's pending write on the server. */
     /* TODO: Leave another client's pending write in its cache record. */
     /* TODO: Refresh the client's cached version and attributes. */
+    /* Return file->disk, the server's current version. */
     return 0;
 }
 
